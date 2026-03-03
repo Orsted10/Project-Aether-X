@@ -1,0 +1,280 @@
+[core]
+name = "AETHER-X"
+version = "1.0.0-SINGULARITY"
+codename = "Project Aether"
+description = "Ultimate Earth-Grade AI Security System"
+operation_mode = "ACTIVE"
+log_level = "INFO"
+log_format = "json"
+log_output = [ "console", "file", "redis",]
+
+[security]
+encryption_at_rest = true
+encryption_in_transit = true
+audit_logging = true
+tamper_proof = true
+
+[notifications]
+critical_alerts = true
+warning_alerts = true
+info_alerts = false
+email_recipients = [ "security@example.com",]
+webhook_url = ""
+
+[performance]
+max_cpu_percent = 80
+max_memory_percent = 85
+max_disk_percent = 90
+thread_pool_size = 10
+async_queue_size = 1000
+
+[core.database]
+type = "sqlite"
+path = "data/aether.db"
+pool_size = 10
+max_overflow = 20
+
+[core.redis]
+host = "localhost"
+port = 6379
+db = 0
+password = ""
+
+[core.api]
+host = "0.0.0.0"
+port = 8443
+ssl_enabled = true
+ssl_cert = "certs/server.crt"
+ssl_key = "certs/server.key"
+
+[phase1.telemetry]
+cpu_interval = 1.0
+memory_interval = 1.0
+disk_interval = 5.0
+network_interval = 1.0
+process_interval = 2.0
+
+[phase1.baseline]
+learning_period = 72
+normalcy_threshold = 15
+retrain_interval = 6
+
+[phase1.fim]
+watch_paths = [ "/bin", "/usr/bin", "/sbin", "/etc",]
+hash_algorithms = [ "sha256", "md5",]
+scan_interval = 3600
+
+[phase1.digital_twin]
+enabled = true
+snapshot_interval = 3600
+retention_days = 30
+
+[phase2.network]
+enabled = true
+capture_interface = "all"
+promiscuous_mode = true
+rate_limit = 800
+rate_window = 1
+suricata_eve_path = ""
+redis_blocklist_enabled = false
+reputation_file = ""
+buffer_size = 65535
+
+[phase2.geoip]
+enabled = true
+threat_countries = [ "CN", "RU", "IR", "KP", "SY",]
+
+[phase2.threat_intel]
+enabled = true
+feeds = [ "alienvault", "abuseipdb", "virustotal",]
+refresh_interval = 300
+
+[phase3.rootkit]
+enabled = true
+scan_interval = 3600
+check_hidden_processes = true
+check_hidden_files = true
+
+[phase3.process]
+monitor_children = true
+monitor_parent_relationships = true
+
+[phase3.memory]
+scan_interval = 300
+detect_shellcode = true
+
+[phase4.authentication]
+mfa_required = true
+session_timeout = 3600
+max_failed_attempts = 3
+lockout_duration = 900
+
+[phase4.keystroke]
+enabled = true
+threshold = 0.85
+
+[phase4.jit]
+enabled = true
+max_elevation_duration = 3600
+
+[phase5.waf]
+enabled = true
+mode = "BLOCK"
+owasp_top_10 = true
+
+[phase5.rasp]
+enabled = true
+hook_sql = true
+hook_exec = true
+
+[phase5.api]
+enabled = true
+rate_limit_requests = 1000
+rate_limit_window = 60
+
+[phase6.sandbox]
+enabled = true
+timeout = 300
+max_file_size = 104857600
+
+[phase6.yara]
+enabled = true
+auto_generate = true
+
+[phase7.honeypot]
+enabled = true
+services = [ "ssh", "http", "https", "smtp",]
+auto_scale = true
+
+[phase7.canary]
+enabled = true
+token_types = [ "url", "file", "dns", "aws",]
+
+[phase8.ml]
+framework = "pytorch"
+online_learning = true
+retrain_interval = 21600
+batch_size = 32
+learning_rate = 0.001
+
+[phase8.adversarial]
+enabled = true
+test_frequency = 86400
+
+[phase9.mtd]
+enabled = false
+ip_rotation_interval = 300
+port_hopping = true
+
+[phase9.decoy]
+enabled = true
+fake_ports = 100
+fake_processes = 20
+
+[phase10.redteam]
+enabled = true
+auto_exploit = true
+stealth_mode = true
+mitre_attack = true
+
+[phase10.nuclei]
+enabled = true
+severity = [ "critical", "high", "medium",]
+
+[phase11.counter]
+enabled = true
+auto_block = true
+auto_abuse_report = true
+tarpit = true
+
+[phase11.osint]
+enabled = true
+shodan = true
+virustotal = true
+
+[phase12.cve]
+enabled = true
+nvd_feed = true
+cve_threshold = 7.0
+
+[phase12.forecasting]
+enabled = true
+forecast_horizon = 72
+confidence_threshold = 0.7
+
+[phase13.pqc]
+enabled = false
+kyber = true
+dilithium = true
+
+[phase13.crypto]
+algorithm = "hybrid"
+tls_version = "1.3"
+
+[phase14.adversarial]
+enabled = true
+robustness_threshold = 0.85
+
+[phase14.ensemble]
+enabled = true
+num_models = 5
+
+[phase15.mesh]
+enabled = false
+protocol = "libp2p"
+port = 4001
+
+[phase16.warroom]
+enabled = true
+host = "0.0.0.0"
+port = 3000
+ssl = false
+
+[phase16.globe]
+enabled = true
+theme = "dark"
+
+[phase17.classification]
+enabled = true
+auto_classify = true
+levels = [ "public", "internal", "confidential", "top_secret",]
+
+[phase17.backup]
+enabled = true
+immutable = true
+interval = 3600
+
+[phase18.governance]
+human_oversight = true
+offensive_requires_approval = true
+dead_man_switch = true
+switch_timeout = 43200
+
+[phase19.snapshot]
+enabled = true
+interval = 3600
+retention = 24
+
+[phase19.overlay]
+enabled = true
+protected_paths = [ "/etc", "/bin", "/usr",]
+
+[phase20.autonomy]
+enabled = true
+auto_deploy = true
+self_improve = true
+global_coordination = true
+
+[phase20.agents]
+max_agents = 50
+agent_types = [ "network_guardian", "host_guardian", "identity_oracle", "application_shield", "mirror_analyst", "phantom_controller", "learning_cortex", "ghost_engine", "obsidian_agent", "vanguard_strike",]
+
+[phase20.consciousness]
+enabled = true
+explainability = true
+conversation_mode = true
+
+[security.network]
+allowed_ips = []
+blocked_ips = []
+rate_limit = true

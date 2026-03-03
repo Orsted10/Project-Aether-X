@@ -1,0 +1,23 @@
+{
+  "title": "AETHER-X Overview",
+  "schemaVersion": 36,
+  "version": 1,
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Events",
+      "targets": [
+        { "expr": "aether_events_total", "legendFormat": "events" }
+      ],
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 }
+    },
+    {
+      "type": "stat",
+      "title": "Blocked Requests",
+      "targets": [
+        { "expr": "aether_blocked_requests_total" }
+      ],
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 }
+    }
+  ]
+}

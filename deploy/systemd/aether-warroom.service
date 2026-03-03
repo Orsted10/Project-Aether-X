@@ -1,0 +1,15 @@
+[Unit]
+Description=AETHER-X War Room
+After=network.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/opt/aether
+Environment="AETHER_API_TOKEN="
+ExecStart=/usr/bin/python3 -c "import asyncio; from aether_core.core_singularity import AetherCore; asyncio.run(AetherCore().start())"
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,40 @@
+:root {
+  --bg: #0f1115;
+  --panel: #151923;
+  --text: #e6e6e6;
+  --muted: #8b93a7;
+  --accent: #3ba0ff;
+  --accent2: #5dd39e;
+}
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+}
+.navbar {
+  background: #0b0d12 !important;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid #1d2230;
+}
+.table {
+  --bs-table-bg: transparent;
+}
+.badge {
+  background: #1f2a44 !important;
+}
+.display-5 {
+  letter-spacing: -0.5px;
+}
+.btn-accent {
+  background: var(--accent);
+  color: #051627;
+}
+.btn-accent:hover {
+  background: #248af3;
+  color: #03101f;
+}
+.chartjs-render-monitor {
+  filter: drop-shadow(0 0 1px rgba(0,0,0,0.3));
+}

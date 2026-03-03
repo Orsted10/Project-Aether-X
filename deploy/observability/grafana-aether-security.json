@@ -1,0 +1,31 @@
+{
+  "title": "AETHER-X Security",
+  "schemaVersion": 36,
+  "version": 1,
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Shield Requests",
+      "targets": [{ "expr": "aether_requests_total", "legendFormat": "requests" }],
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 }
+    },
+    {
+      "type": "timeseries",
+      "title": "Shield Blocked",
+      "targets": [{ "expr": "aether_blocked_requests_total", "legendFormat": "blocked" }],
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 }
+    },
+    {
+      "type": "bargauge",
+      "title": "Attack Attempts by Type",
+      "options": { "displayMode": "lcd" },
+      "targets": [
+        { "expr": "aether_attack_attempts_total{type=\"sqli_attempts\"}" },
+        { "expr": "aether_attack_attempts_total{type=\"xss_attempts\"}" },
+        { "expr": "aether_attack_attempts_total{type=\"cmd_injection_attempts\"}" },
+        { "expr": "aether_attack_attempts_total{type=\"path_traversal_attempts\"}" }
+      ],
+      "gridPos": { "x": 0, "y": 8, "w": 24, "h": 8 }
+    }
+  ]
+}
